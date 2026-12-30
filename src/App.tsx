@@ -3,11 +3,30 @@ import { useState } from 'react'
 import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react'
 import './App.css'
 
+// Replace this with your real business email
+const CONTACT_EMAIL = 'hello.lezigo@gmail.com'
+
 const services = [
-  { number: '01', title: 'Brand Identity', desc: 'Distinctive visual identities that make your business unforgettable.' },
-  { number: '02', title: 'Web Design', desc: 'Beautiful, thoughtful interfaces designed around your customers.' },
-  { number: '03', title: 'Development', desc: 'Fast, responsive and scalable websites built for growth.' },
-  { number: '04', title: 'Digital Strategy', desc: 'Clear digital direction that turns ideas into meaningful results.' },
+  {
+    number: '01',
+    title: 'Brand Identity',
+    desc: 'Distinctive visual identities that make your business unforgettable.',
+  },
+  {
+    number: '02',
+    title: 'Web Design',
+    desc: 'Beautiful, thoughtful interfaces designed around your customers.',
+  },
+  {
+    number: '03',
+    title: 'Development',
+    desc: 'Fast, responsive and scalable websites built for growth.',
+  },
+  {
+    number: '04',
+    title: 'Digital Strategy',
+    desc: 'Clear digital direction that turns ideas into meaningful results.',
+  },
 ]
 
 const projects = [
@@ -44,6 +63,7 @@ function App() {
 
   return (
     <main>
+      {/* Navigation */}
       <nav className="navbar">
         <a className="brand" href="#home" onClick={closeMenu}>
           lumora<span>.</span>
@@ -53,7 +73,9 @@ function App() {
           <a href="#services" onClick={closeMenu}>Services</a>
           <a href="#work" onClick={closeMenu}>Our Work</a>
           <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#contact" className="mobile-contact" onClick={closeMenu}>Let's Talk ↗</a>
+          <a href="#contact" className="mobile-contact" onClick={closeMenu}>
+            Let's Talk ↗
+          </a>
         </div>
 
         <a className="nav-cta" href="#contact">
@@ -64,12 +86,14 @@ function App() {
           className="mobile-menu"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
       </nav>
 
+      {/* Hero */}
       <section className="hero-section" id="home">
         <div className="hero-glow" />
 
@@ -93,6 +117,7 @@ function App() {
             <a href="#work" className="primary-btn">
               Explore our work <ArrowUpRight size={17} />
             </a>
+
             <a href="#services" className="text-btn">
               What we do <span>↗</span>
             </a>
@@ -109,7 +134,11 @@ function App() {
 
           <div className="browser-mockup">
             <div className="browser-bar">
-              <div className="browser-dots"><i /><i /><i /></div>
+              <div className="browser-dots">
+                <i />
+                <i />
+                <i />
+              </div>
               <span>lumora.studio</span>
             </div>
 
@@ -121,7 +150,10 @@ function App() {
 
               <div className="mockup-heading">
                 <span>DESIGN THAT INSPIRES</span>
-                <h3>Beyond<br />ordinary<span>.</span></h3>
+                <h3>
+                  Beyond<br />
+                  ordinary<span>.</span>
+                </h3>
                 <div className="mockup-line" />
               </div>
 
@@ -149,13 +181,16 @@ function App() {
         </div>
       </section>
 
+      {/* About */}
       <section className="intro-section" id="about">
         <span className="section-label">01 / WHO WE ARE</span>
+
         <div>
           <h2>
             Good design is not just how it looks. It's how it
             <span> makes you feel.</span>
           </h2>
+
           <p>
             We are a creative digital studio bringing strategy, design and
             technology together to build meaningful online experiences.
@@ -163,12 +198,17 @@ function App() {
         </div>
       </section>
 
+      {/* Services */}
       <section className="services-section" id="services">
         <div className="section-heading">
           <div>
             <span className="section-label">02 / WHAT WE DO</span>
-            <h2>Made to move<br />your business <span>forward.</span></h2>
+            <h2>
+              Made to move<br />
+              your business <span>forward.</span>
+            </h2>
           </div>
+
           <p>
             From the first idea to the final pixel, we bring every detail
             together with purpose.
@@ -179,22 +219,28 @@ function App() {
           {services.map((service) => (
             <article className="service-card" key={service.number}>
               <span>{service.number}</span>
+
               <div>
                 <h3>{service.title}</h3>
                 <p>{service.desc}</p>
               </div>
+
               <ArrowUpRight className="service-arrow" />
             </article>
           ))}
         </div>
       </section>
 
+      {/* Selected Work */}
       <section className="work-section" id="work">
         <div className="section-heading">
           <div>
             <span className="section-label">03 / SELECTED WORK</span>
-            <h2>Ideas made <span>visible.</span></h2>
+            <h2>
+              Ideas made <span>visible.</span>
+            </h2>
           </div>
+
           <p>
             A selection of creative concept projects exploring identity,
             interaction and digital experiences.
@@ -215,16 +261,26 @@ function App() {
                       <strong>MAISON.</strong>
                       <span>STUDIO &nbsp;&nbsp; ABOUT &nbsp;&nbsp; CONTACT</span>
                     </div>
+
                     <div className="maison-content">
                       <span>INTERIORS WITH INTENTION</span>
-                      <h3>Spaces that<br />tell stories.</h3>
-                      <span className="preview-button">DISCOVER OUR WORK ↗</span>
+                      <h3>
+                        Spaces that<br />
+                        tell stories.
+                      </h3>
+                      <span className="preview-button">
+                        DISCOVER OUR WORK ↗
+                      </span>
                     </div>
+
                     <div className="maison-decoration">
                       <div />
                       <div />
                     </div>
-                    <span className="preview-caption">ARCHITECTURE · INTERIOR DESIGN</span>
+
+                    <span className="preview-caption">
+                      ARCHITECTURE · INTERIOR DESIGN
+                    </span>
                   </div>
                 )}
 
@@ -234,14 +290,22 @@ function App() {
                       <strong>forma.</strong>
                       <span>OBJECTS &nbsp;&nbsp; COLLECTION &nbsp;&nbsp; BAG (0)</span>
                     </div>
+
                     <div className="forma-content">
                       <span>DESIGNED FOR EVERYDAY LIVING</span>
-                      <h3>Objects for<br />better living.</h3>
+                      <h3>
+                        Objects for<br />
+                        better living.
+                      </h3>
+
                       <div className="forma-product">
                         <div className="product-vase" />
                         <div className="product-vase vase-small" />
                       </div>
-                      <span className="forma-caption">THE NEW OBJECT COLLECTION — 2026</span>
+
+                      <span className="forma-caption">
+                        THE NEW OBJECT COLLECTION — 2026
+                      </span>
                     </div>
                   </div>
                 )}
@@ -252,12 +316,19 @@ function App() {
                       <strong>sunday®</strong>
                       <span>WORK &nbsp;&nbsp; STUDIO &nbsp;&nbsp; SAY HELLO ↗</span>
                     </div>
+
                     <div className="sunday-content">
                       <span>INDEPENDENT CREATIVE STUDIO</span>
-                      <h3>A little more<br /><em>creative.</em></h3>
+                      <h3>
+                        A little more<br />
+                        <em>creative.</em>
+                      </h3>
                       <div className="sunday-shape">S.</div>
                     </div>
-                    <span className="sunday-caption">GOOD IDEAS. GOOD PEOPLE. GOOD WORK.</span>
+
+                    <span className="sunday-caption">
+                      GOOD IDEAS. GOOD PEOPLE. GOOD WORK.
+                    </span>
                   </div>
                 )}
 
@@ -271,6 +342,7 @@ function App() {
                   <h3>{project.name}</h3>
                   <p>{project.type}</p>
                 </div>
+
                 <span>CONCEPT DEMO</span>
               </div>
             </article>
@@ -278,32 +350,48 @@ function App() {
         </div>
       </section>
 
+      {/* Statement */}
       <section className="statement-section">
         <span className="section-label">A DIFFERENT WAY OF THINKING</span>
+
         <h2>
           Make it simple.<br />
           <span>Make it meaningful.</span>
         </h2>
+
         <p>
           Great digital experiences start with a clear idea and thoughtful
           execution.
         </p>
       </section>
 
+      {/* Contact */}
       <section className="contact-section" id="contact">
         <span className="section-label">04 / HAVE A PROJECT IN MIND?</span>
+
         <h2>
           Let's create<br />
           something <span>great.</span>
         </h2>
-        <a href="mailto:hello@lumorastudio.example" className="primary-btn">
+
+        <a
+          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+            'Project Enquiry - Lumora Studio'
+          )}`}
+          className="primary-btn"
+        >
           Start a conversation <ArrowUpRight size={17} />
         </a>
       </section>
 
+      {/* Footer */}
       <footer>
-        <a className="brand" href="#home">lumora<span>.</span></a>
+        <a className="brand" href="#home">
+          lumora<span>.</span>
+        </a>
+
         <span>INDEPENDENT CREATIVE DIGITAL STUDIO</span>
+
         <span>© 2026 LUMORA STUDIO · CONCEPT DEMO</span>
       </footer>
     </main>
