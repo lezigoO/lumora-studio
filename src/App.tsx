@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from 'react'
 import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react'
 import './App.css'
@@ -36,7 +36,7 @@ const projects = [
     color: 'project-one',
     number: '01',
     tagline: 'Spaces that tell stories.',
-    detail: 'INTERIOR DESIGN · ARCHITECTURE',
+    detail: 'INTERIOR DESIGN Â· ARCHITECTURE',
   },
   {
     name: 'Forma Objects',
@@ -44,7 +44,7 @@ const projects = [
     color: 'project-two',
     number: '02',
     tagline: 'Objects for better living.',
-    detail: 'CURATED DESIGN · SHOP COLLECTION',
+    detail: 'CURATED DESIGN Â· SHOP COLLECTION',
   },
   {
     name: 'Sunday Collective',
@@ -52,7 +52,7 @@ const projects = [
     color: 'project-three',
     number: '03',
     tagline: 'A little more creative.',
-    detail: 'CREATIVE STUDIO · BRAND STRATEGY',
+    detail: 'CREATIVE STUDIO Â· BRAND STRATEGY',
   },
 ]
 
@@ -74,7 +74,7 @@ function App() {
           <a href="#work" onClick={closeMenu}>Our Work</a>
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#contact" className="mobile-contact" onClick={closeMenu}>
-            Let's Talk ↗
+            Let's Talk â†—
           </a>
         </div>
 
@@ -119,7 +119,7 @@ function App() {
             </a>
 
             <a href="#services" className="text-btn">
-              What we do <span>↗</span>
+              What we do <span>â†—</span>
             </a>
           </div>
         </div>
@@ -158,26 +158,26 @@ function App() {
               </div>
 
               <div className="mockup-bottom">
-                <span>CREATIVE STUDIO · 2026</span>
-                <span>EXPLORE ↗</span>
+                <span>CREATIVE STUDIO Â· 2026</span>
+                <span>EXPLORE â†—</span>
               </div>
             </div>
           </div>
 
           <div className="floating-card card-bottom">
-            <span className="sparkle-mark">✳</span>
+            <span className="sparkle-mark">âœ³</span>
             <div>
               <strong>Thoughtful Design</strong>
               <small>Made with purpose</small>
             </div>
           </div>
 
-          <div className="visual-badge">✦</div>
+          <div className="visual-badge">âœ¦</div>
         </div>
 
         <div className="hero-bottom">
           <span>DESIGN WITH PURPOSE. BUILT FOR IMPACT.</span>
-          <span>SCROLL TO EXPLORE ↓</span>
+          <span>SCROLL TO EXPLORE â†“</span>
         </div>
       </section>
 
@@ -269,7 +269,7 @@ function App() {
                         tell stories.
                       </h3>
                       <span className="preview-button">
-                        DISCOVER OUR WORK ↗
+                        DISCOVER OUR WORK â†—
                       </span>
                     </div>
 
@@ -279,7 +279,7 @@ function App() {
                     </div>
 
                     <span className="preview-caption">
-                      ARCHITECTURE · INTERIOR DESIGN
+                      ARCHITECTURE Â· INTERIOR DESIGN
                     </span>
                   </div>
                 )}
@@ -304,7 +304,7 @@ function App() {
                       </div>
 
                       <span className="forma-caption">
-                        THE NEW OBJECT COLLECTION — 2026
+                        THE NEW OBJECT COLLECTION â€” 2026
                       </span>
                     </div>
                   </div>
@@ -313,8 +313,8 @@ function App() {
                 {project.number === '03' && (
                   <div className="project-preview sunday-preview">
                     <div className="preview-nav">
-                      <strong>sunday®</strong>
-                      <span>WORK &nbsp;&nbsp; STUDIO &nbsp;&nbsp; SAY HELLO ↗</span>
+                      <strong>sundayÂ®</strong>
+                      <span>WORK &nbsp;&nbsp; STUDIO &nbsp;&nbsp; SAY HELLO â†—</span>
                     </div>
 
                     <div className="sunday-content">
@@ -375,9 +375,11 @@ function App() {
         </h2>
 
         <a
-          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-            'Project Enquiry - Lumora Studio'
-          )}`}
+          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+            CONTACT_EMAIL
+          )}&su=${encodeURIComponent('Project Enquiry - Lumora Studio')}`}
+          target="_blank"
+          rel="noopener noreferrer"
           className="primary-btn"
         >
           Start a conversation <ArrowUpRight size={17} />
@@ -392,10 +394,11 @@ function App() {
 
         <span>INDEPENDENT CREATIVE DIGITAL STUDIO</span>
 
-        <span>© 2026 LUMORA STUDIO · CONCEPT DEMO</span>
+        <span>Â© 2026 LUMORA STUDIO Â· CONCEPT DEMO</span>
       </footer>
     </main>
   )
 }
 
 export default App
+
